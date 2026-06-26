@@ -1,0 +1,36 @@
+repo:
+  name: hummbl-framework-crosswalks
+  owner: hummbl-dev
+  visibility: private
+  phase: "-1-admission"
+  status: incubating
+  default_branch: main
+
+purpose:
+  one_line: "Governed corpus of external-framework-to-HUMMBL primitive crosswalks."
+  non_purpose:
+    - "Not the crosswalk engine implementation"
+    - "Not a source of unverified compliance claims"
+    - "Not a secrets store"
+
+authority:
+  source_of_record: git
+  human_owner: Reuben Bowlby
+  assistant_role: "candidate artifact drafter and connector operator"
+  canonicality: candidate
+
+invariant:
+  core: "No durable crosswalk row without source authority, mapping rationale, gap/conflict handling, and receipt."
+
+consolidation:
+  if_engine_needed: "hummbl-crosswalk-engine"
+  if_tooling: "hummbl-toolkit"
+  if_research: "hummbl-papers"
+  if_runtime_mapping: "hummbl-governance or consuming repo"
+
+gates:
+  - G-ADMISSION-PACKET-PRESENT
+  - G-AUTHORITY-DECLARED
+  - G-CONSOLIDATION-PATH-DECLARED
+  - G-BOOTSTRAP-RECEIPT
+  - G-STDLIB-VALIDATOR-PASSES
