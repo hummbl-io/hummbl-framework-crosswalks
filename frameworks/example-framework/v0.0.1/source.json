@@ -1,0 +1,8 @@
+{
+  "framework_id": "example-framework",
+  "name": "Example Framework",
+  "version": "0.0.1",
+  "source_authority": "synthetic fixture for phase-1 admission",
+  "retrieved_at": "2026-06-25",
+  "notes": "This is a synthetic fixture, not an external compliance source."
+}
