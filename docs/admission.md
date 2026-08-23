@@ -2,7 +2,7 @@
 
 ## Repository
 
-`hummbl-dev/hummbl-framework-crosswalks`
+`hummbl-io/hummbl-framework-crosswalks`
 
 ## Purpose
 
