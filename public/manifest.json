@@ -1,0 +1,9 @@
+{
+  "name": "HUMMBL Framework Crosswalks",
+  "short_name": "Crosswalks",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#12633c",
+  "description": "Corpus of governed multi-agent compliance, authorization, and standard crosswalks at crosswalks.hummbl.dev"
+}

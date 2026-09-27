@@ -1,0 +1,59 @@
+[
+  {
+    "framework_name": "agent-authorization",
+    "framework_version": "v0.1",
+    "source_authority": "advisory",
+    "created_at": "2026-07-01T00:00:00Z",
+    "owner": "HUMMBL, LLC",
+    "status": "candidate",
+    "description": "Crosswalk of agent authorization approaches: MCP, A2A, capability tokens, proof-derived authz, commercial platforms, and HUMMBL primitives.",
+    "source_families": [
+      "MCP 2025-06-18 specification",
+      "A2A (Agent-to-Agent) protocol 2025",
+      "Capability token research (invocation-bound tokens)",
+      "Proof-derived authorization research",
+      "Arcade.dev public documentation",
+      "HUMMBL governance kernel primitives",
+      "HUMMBL quality gates",
+      "Customer discovery hypothesis (unvalidated)"
+    ],
+    "columns": [
+      "source_or_framework",
+      "problem_statement",
+      "identity_model",
+      "authorization_model",
+      "delegation_model",
+      "capability_token_or_proof_model",
+      "tool_action_boundary",
+      "audit_non_repudiation_posture",
+      "revocation_model",
+      "mcp_a2a_relevance",
+      "hummbl_primitive_mapping",
+      "gaps",
+      "do_not_infer",
+      "customer_discovery_implication"
+    ],
+    "row_count": 10,
+    "do_not_infer": [
+      "Do not infer that this crosswalk represents all agent authorization approaches",
+      "Do not infer that HUMMBL primitives are externally validated",
+      "Do not infer that commercial products have feature parity with HUMMBL",
+      "Do not infer that customer discovery has been completed",
+      "Do not claim compliance certification based on this crosswalk"
+    ],
+    "rows_count": 10,
+    "version_dir": "v0.1",
+    "framework_key": "agent-authorization"
+  },
+  {
+    "framework_id": "example-framework",
+    "name": "Example Framework",
+    "version": "0.0.1",
+    "source_authority": "synthetic fixture for phase-1 admission",
+    "retrieved_at": "2026-06-25",
+    "notes": "This is a synthetic fixture, not an external compliance source.",
+    "rows_count": 1,
+    "version_dir": "v0.0.1",
+    "framework_key": "example-framework"
+  }
+]
