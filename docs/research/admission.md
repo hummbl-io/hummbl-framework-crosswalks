@@ -20,6 +20,8 @@ Can HUMMBL maintain crosswalk outputs as durable, source-authoritative, receipt-
 - [x] G-BOOTSTRAP-RECEIPT
 - [ ] G-STDLIB-VALIDATOR-PASSES
 
+The repository validator now checks JSONL syntax and, for `frameworks/**/crosswalk.jsonl`, requires the existing row fields while rejecting research-packet discriminators. Passing it is a shape check only. It does not validate source authority, mapping semantics, receipt resolution, or promotion, and it does not reconcile this corpus's mapping terms with the Crosswalk Engine schema.
+
 ## Promotion rule
 
 Crosswalks may become reference artifacts only after source authority, mapping rationale, gap/conflict handling, and receipt validation pass.
