@@ -3,7 +3,7 @@
   "framework_version": "v0.1",
   "source_authority": "advisory",
   "created_at": "2026-07-01T00:00:00Z",
-  "owner": "HUMMBL, LLC",
+  "owner": "HUMMBL",
   "status": "candidate",
   "description": "Crosswalk of agent authorization approaches: MCP, A2A, capability tokens, proof-derived authz, commercial platforms, and HUMMBL primitives.",
   "source_families": [
