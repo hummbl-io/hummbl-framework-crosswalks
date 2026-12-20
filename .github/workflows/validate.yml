@@ -6,17 +6,21 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2 # v7
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v5.4.0
-        continue-on-error: true # Delta's Omarchy runner has Python 3.14 but no setup-python 3.11 build.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
-      - name: Confirm Python 3.11 or newer
-        run: python3 -c "import sys; print(sys.version); sys.exit(sys.version_info < (3, 11))"
-      - run: python3 scripts/validate_repository.py
-      - run: python3 -m unittest discover -s tests -v
+      - name: Validate candidate rows and report receipt coverage
+        run: python scripts/validate_repository.py
+      - name: Test row and receipt checks
+        run: python -m unittest discover -s tests -v
