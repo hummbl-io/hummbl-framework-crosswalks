@@ -44,6 +44,11 @@ visibility: public
 python scripts/validate_repository.py
 ```
 
+The default check reports missing receipt links as warnings. See the
+[admission guide](docs/research/admission.md#check-receipt-links) to require
+links and interpret pending validation. A link alone does not establish
+source authority or approval.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).

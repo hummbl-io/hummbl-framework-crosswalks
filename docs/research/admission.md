@@ -20,7 +20,45 @@ Can HUMMBL maintain crosswalk outputs as durable, source-authoritative, receipt-
 - [x] G-BOOTSTRAP-RECEIPT
 - [ ] G-STDLIB-VALIDATOR-PASSES
 
-The repository validator now checks JSONL syntax and, for `frameworks/**/crosswalk.jsonl`, requires the existing row fields while rejecting research-packet discriminators. Passing it is a shape check only. It does not validate source authority, mapping semantics, receipt resolution, or promotion, and it does not reconcile this corpus's mapping terms with the Crosswalk Engine schema.
+## Validate a candidate
+
+Run from the repository root with Python 3.11 or newer.
+
+```sh
+python scripts/validate_repository.py
+python -m unittest discover -s tests -v
+```
+
+The [validator](../../scripts/validate_repository.py) checks required files,
+JSONL syntax and mapping row structure. It rejects research-packet fields,
+blank or non-string IDs on rows, duplicate row IDs within a crosswalk,
+repeated JSON keys and symbolic links to JSONL files. Structural failures
+stop the report. The default command reports receipt link problems as warnings
+so incomplete candidates can still be reviewed.
+
+## Check receipt links
+
+```sh
+python scripts/validate_repository.py --require-receipt-links
+```
+
+This mode exits with status 1 if a crosswalk is empty, no crosswalks exist,
+or a link is missing, ambiguous or inconsistent. An ID must resolve to one
+record under `_receipts/`. Its `framework` and `version` must match the directory
+names in `frameworks/<framework>/<version>/crosswalk.jsonl`. If the receipt
+declares a `row_count`, it must match the number of rows citing it in that file.
+
+Coverage counts rows. Multiple rows may share one receipt. The report counts
+linked rows explicitly marked `validation_status=pending` separately. Other
+statuses, including an absent status, imply no approval.
+
+The agent-authorization v0.1 crosswalk has ten rows sharing a pending receipt.
+The synthetic example v0.0.1 references a receipt absent from this checkout,
+so the stricter command currently exits with status 1. Keep that warning
+visible until supporting evidence exists.
+
+Neither command verifies source authority, judges mapping semantics, enforces
+the Crosswalk Engine vocabulary, or grants promotion or certification.
 
 ## Promotion rule
 
